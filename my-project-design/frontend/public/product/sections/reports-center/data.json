@@ -1,0 +1,173 @@
+{
+  "_meta": {
+    "description": "Sample data for Reports Center section with reports, templates, and schedules"
+  },
+  "reports": [
+    {
+      "id": "report-001",
+      "title": "Growth Portfolio - Q4 2023 Performance",
+      "type": "portfolio_performance",
+      "status": "completed",
+      "portfolioId": "portfolio-001",
+      "dateRange": {
+        "start": "2023-10-01",
+        "end": "2023-12-31"
+      },
+      "generatedAt": "2024-01-05T10:00:00Z",
+      "fileUrl": "/reports/report-001.pdf",
+      "fileSize": 2456789,
+      "pageCount": 12,
+      "sections": [
+        "executive_summary",
+        "portfolio_overview",
+        "performance_analysis",
+        "holdings_breakdown",
+        "risk_analysis",
+        "recommendations"
+      ],
+      "aiInsights": true
+    },
+    {
+      "id": "report-002",
+      "title": "Technology Sector Analysis - January 2024",
+      "type": "sector_comparison",
+      "status": "completed",
+      "dateRange": {
+        "start": "2024-01-01",
+        "end": "2024-01-31"
+      },
+      "generatedAt": "2024-02-01T09:00:00Z",
+      "fileUrl": "/reports/report-002.pdf",
+      "fileSize": 1892345,
+      "pageCount": 8,
+      "sections": [
+        "sector_overview",
+        "top_performers",
+        "comparison_analysis",
+        "trends_and_insights"
+      ],
+      "aiInsights": true
+    },
+    {
+      "id": "report-003",
+      "title": "AAPL Deep Dive Analysis",
+      "type": "stock_analysis",
+      "status": "completed",
+      "dateRange": {
+        "start": "2023-01-01",
+        "end": "2024-01-15"
+      },
+      "generatedAt": "2024-01-15T14:30:00Z",
+      "fileUrl": "/reports/report-003.pdf",
+      "fileSize": 1567890,
+      "pageCount": 10,
+      "sections": [
+        "company_overview",
+        "financial_analysis",
+        "technical_indicators",
+        "peer_comparison",
+        "ai_insights"
+      ],
+      "aiInsights": true
+    },
+    {
+      "id": "report-004",
+      "title": "Dividend Portfolio - Monthly Report",
+      "type": "portfolio_performance",
+      "status": "generating",
+      "portfolioId": "portfolio-002",
+      "dateRange": {
+        "start": "2024-01-01",
+        "end": "2024-01-31"
+      },
+      "generatedAt": "2024-02-01T08:00:00Z",
+      "sections": [
+        "executive_summary",
+        "portfolio_overview",
+        "dividend_analysis",
+        "performance_metrics"
+      ],
+      "aiInsights": true
+    }
+  ],
+  "templates": [
+    {
+      "id": "template-001",
+      "name": "Portfolio Performance Report",
+      "description": "Comprehensive portfolio analysis with performance metrics, holdings, and AI insights",
+      "type": "portfolio_performance",
+      "sections": [
+        "executive_summary",
+        "portfolio_overview",
+        "performance_analysis",
+        "holdings_breakdown",
+        "risk_analysis",
+        "recommendations"
+      ]
+    },
+    {
+      "id": "template-002",
+      "name": "Market Analysis Report",
+      "description": "Market trends, sector performance, and economic indicators",
+      "type": "market_analysis",
+      "sections": [
+        "market_overview",
+        "sector_performance",
+        "economic_indicators",
+        "trends_and_forecasts"
+      ]
+    },
+    {
+      "id": "template-003",
+      "name": "Stock Analysis Report",
+      "description": "Deep dive into individual stock with fundamentals, technicals, and AI insights",
+      "type": "stock_analysis",
+      "sections": [
+        "company_overview",
+        "financial_analysis",
+        "technical_indicators",
+        "peer_comparison",
+        "ai_insights"
+      ]
+    },
+    {
+      "id": "template-004",
+      "name": "Sector Comparison Report",
+      "description": "Compare multiple sectors with performance metrics and trends",
+      "type": "sector_comparison",
+      "sections": [
+        "sector_overview",
+        "top_performers",
+        "comparison_analysis",
+        "trends_and_insights"
+      ]
+    }
+  ],
+  "schedules": [
+    {
+      "id": "schedule-001",
+      "name": "Weekly Portfolio Report",
+      "reportType": "portfolio_performance",
+      "templateId": "template-001",
+      "frequency": "weekly",
+      "portfolioIds": ["portfolio-001", "portfolio-003"],
+      "recipients": ["user@example.com"],
+      "isActive": true,
+      "lastGenerated": "2024-01-29T09:00:00Z",
+      "nextGeneration": "2024-02-05T09:00:00Z",
+      "createdAt": "2024-01-01T00:00:00Z"
+    },
+    {
+      "id": "schedule-002",
+      "name": "Monthly Market Analysis",
+      "reportType": "market_analysis",
+      "templateId": "template-002",
+      "frequency": "monthly",
+      "recipients": ["user@example.com", "analyst@example.com"],
+      "isActive": true,
+      "lastGenerated": "2024-01-31T09:00:00Z",
+      "nextGeneration": "2024-02-29T09:00:00Z",
+      "createdAt": "2023-12-01T00:00:00Z"
+    }
+  ]
+}

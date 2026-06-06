@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InvestorPro | Premium Market Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#2877f6",
+                "background-light": "#f5f7f8",
+                "background-dark": "#101722",
+              },
+              fontFamily: {
+                "display": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .chart-gradient {
+            background: linear-gradient(180deg, rgba(40, 119, 246, 0.15) 0%, rgba(40, 119, 246, 0) 100%);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display transition-colors duration-300">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-20 lg:w-24 flex flex-col items-center py-8 border-r border-slate-200 dark:border-slate-800 bg-background-light dark:bg-background-dark z-20">
+<div class="mb-10 text-primary">
+<span class="material-icons text-3xl">account_balance_wallet</span>
+</div>
+<nav class="flex flex-col gap-8 flex-1">
+<a class="relative group p-3 rounded-xl bg-primary/10 text-primary" href="#">
+<span class="material-icons">dashboard</span>
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-primary rounded-r-full"></div>
+</a>
+<a class="p-3 rounded-xl text-slate-400 hover:text-primary hover:bg-primary/5 transition-all" href="#">
+<span class="material-icons">analytics</span>
+</a>
+<a class="p-3 rounded-xl text-slate-400 hover:text-primary hover:bg-primary/5 transition-all" href="#">
+<span class="material-icons">pie_chart</span>
+</a>
+<a class="p-3 rounded-xl text-slate-400 hover:text-primary hover:bg-primary/5 transition-all" href="#">
+<span class="material-icons">newspaper</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-6">
+<a class="p-3 rounded-xl text-slate-400 hover:text-primary transition-all" href="#">
+<span class="material-icons">settings</span>
+</a>
+<div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden ring-2 ring-primary/20 p-0.5">
+<img alt="User profile" class="w-full h-full rounded-full object-cover" data-alt="Professional user profile avatar picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp7kHwW9zaB50qCGXH5hKwDvCg1I1gs8j3Yfr8snED8solKFoBbDUdP9YUuGoWsipk8FXAji7fgNZ-NWMatLZCz0HeziN79RsFeax5c5sphjx3v6dsHM28CA6H2KB15WuNNC_8fOHbB5tVU3PZIjyObt0E2LmjMYLzVhcPEIQ-8EL6-C22mRT9nTfyhC_GInPhDHo3AAwGSIfRCUXzXpCvpNR8PUUl0D-ZG6bCyQgNZ0tewbIUfHhU0IPkQv6Ow7Sn3tco74gNhVI"/>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="flex-1 flex flex-col overflow-hidden relative">
+<!-- Header -->
+<header class="h-20 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 bg-background-light/50 dark:bg-background-dark/50 backdrop-blur-md z-10">
+<div class="flex items-center flex-1 max-w-2xl">
+<div class="relative w-full group">
+<span class="material-icons absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-900 border-none rounded-xl py-3 pl-12 pr-4 text-sm focus:ring-2 focus:ring-primary/20 dark:placeholder-slate-500" placeholder="Search markets, stocks, or news (CMD+K)" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6 ml-8">
+<button class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex flex-col items-end">
+<span class="text-xs font-semibold text-slate-400 uppercase tracking-wider leading-none">Market Status</span>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-sm font-medium text-emerald-500">OPEN</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Body -->
+<div class="flex-1 overflow-y-auto p-8 bg-background-light dark:bg-background-dark">
+<!-- Summary Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+<!-- Card 1 -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-xl shadow-sm hover:shadow-lg transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Portfolio Value</h3>
+<div class="text-2xl font-bold mt-1">$1,284,530.42</div>
+</div>
+<span class="px-2 py-1 bg-emerald-500/10 text-emerald-500 text-xs font-bold rounded-lg">+12.4%</span>
+</div>
+<div class="h-12 w-full mt-2">
+<svg class="w-full h-full text-emerald-500" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0 20 L10 15 L20 18 L30 10 L40 12 L50 5 L60 8 L70 3 L80 6 L90 2 L100 5" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-sm font-medium text-slate-500 dark:text-slate-400">S&amp;P 500</h3>
+<div class="text-2xl font-bold mt-1">5,137.08</div>
+</div>
+<span class="px-2 py-1 bg-emerald-500/10 text-emerald-500 text-xs font-bold rounded-lg">+0.85%</span>
+</div>
+<div class="h-12 w-full mt-2">
+<svg class="w-full h-full text-emerald-500" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0 15 L20 12 L40 14 L60 8 L80 5 L100 2" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-sm font-medium text-slate-500 dark:text-slate-400">NASDAQ</h3>
+<div class="text-2xl font-bold mt-1">16,274.94</div>
+</div>
+<span class="px-2 py-1 bg-rose-500/10 text-rose-500 text-xs font-bold rounded-lg">-0.42%</span>
+</div>
+<div class="h-12 w-full mt-2">
+<svg class="w-full h-full text-rose-500" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0 5 L20 8 L40 6 L60 12 L80 15 L100 18" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-sm font-medium text-slate-500 dark:text-slate-400">DOW JONES</h3>
+<div class="text-2xl font-bold mt-1">38,989.83</div>
+</div>
+<span class="px-2 py-1 bg-emerald-500/10 text-emerald-500 text-xs font-bold rounded-lg">+0.12%</span>
+</div>
+<div class="h-12 w-full mt-2">
+<svg class="w-full h-full text-emerald-500" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0 15 L25 14 L50 16 L75 12 L100 10" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Main Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+<!-- Chart Section -->
+<div class="xl:col-span-2 space-y-8">
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 relative overflow-hidden">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h2 class="text-lg font-bold">Market Performance</h2>
+<p class="text-sm text-slate-500">Live performance of tracked assets</p>
+</div>
+<div class="flex gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
+<button class="px-3 py-1 text-xs font-bold rounded-md transition-all text-slate-500">1D</button>
+<button class="px-3 py-1 text-xs font-bold rounded-md transition-all bg-primary text-white shadow-lg shadow-primary/20">1W</button>
+<button class="px-3 py-1 text-xs font-bold rounded-md transition-all text-slate-500">1M</button>
+<button class="px-3 py-1 text-xs font-bold rounded-md transition-all text-slate-500">1Y</button>
+</div>
+</div>
+<div class="relative h-[350px] w-full">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between opacity-10 pointer-events-none">
+<div class="border-t border-slate-400 w-full"></div>
+<div class="border-t border-slate-400 w-full"></div>
+<div class="border-t border-slate-400 w-full"></div>
+<div class="border-t border-slate-400 w-full"></div>
+<div class="border-t border-slate-400 w-full"></div>
+</div>
+<!-- Main Path -->
+<svg class="absolute inset-0 w-full h-full text-primary" preserveaspectratio="none" viewbox="0 0 1000 350">
+<defs>
+<lineargradient id="gradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:rgba(40, 119, 246, 0.2);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:rgba(40, 119, 246, 0);stop-opacity:1"></stop>
+</lineargradient>
+</defs>
+<path d="M0 300 Q100 280 200 320 T400 200 T600 250 T800 120 T1000 150 V350 H0 Z" fill="url(#gradient)"></path>
+<path d="M0 300 Q100 280 200 320 T400 200 T600 250 T800 120 T1000 150" fill="none" stroke="currentColor" stroke-width="4"></path>
+<circle cx="800" cy="120" fill="white" r="6" stroke="currentColor" stroke-width="3"></circle>
+</svg>
+<!-- Glass Legend -->
+<div class="absolute top-4 left-4 glass px-4 py-3 rounded-xl border border-white/10">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<div>
+<p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Selected Period</p>
+<p class="text-sm font-bold">+$12,430.50 (9.2%)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sector Performance -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8">
+<h2 class="text-lg font-bold mb-6">Sector Performance</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="text-slate-400">Technology</span>
+<span class="font-bold text-emerald-500">+2.4%</span>
+</div>
+<div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="text-slate-400">Financials</span>
+<span class="font-bold text-rose-500">-1.1%</span>
+</div>
+<div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-rose-500 rounded-full" style="width: 40%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="text-slate-400">Healthcare</span>
+<span class="font-bold text-emerald-500">+0.8%</span>
+</div>
+<div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="text-slate-400">Energy</span>
+<span class="font-bold text-emerald-500">+4.2%</span>
+</div>
+<div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 rounded-full" style="width: 95%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Market Lists -->
+<div class="space-y-8">
+<!-- Top Gainers -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<h2 class="font-bold">Top Gainers</h2>
+<button class="text-primary text-xs font-bold hover:underline">View All</button>
+</div>
+<div class="divide-y divide-slate-100 dark:divide-slate-800">
+<div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-xs text-slate-500">NVDA</div>
+<div>
+<p class="text-sm font-bold">NVIDIA Corp</p>
+<p class="text-xs text-slate-500">Technology</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold">$926.69</p>
+<p class="text-xs font-bold text-emerald-500">+4.12%</p>
+</div>
+</div>
+</div>
+<div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-xs text-slate-500">AAPL</div>
+<div>
+<p class="text-sm font-bold">Apple Inc</p>
+<p class="text-xs text-slate-500">Consumer Electronics</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold">$173.31</p>
+<p class="text-xs font-bold text-emerald-500">+1.85%</p>
+</div>
+</div>
+</div>
+<div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-xs text-slate-500">MSFT</div>
+<div>
+<p class="text-sm font-bold">Microsoft</p>
+<p class="text-xs text-slate-500">Software</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold">$417.88</p>
+<p class="text-xs font-bold text-emerald-500">+0.95%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Losers -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800">
+<h2 class="font-bold">Top Losers</h2>
+</div>
+<div class="divide-y divide-slate-100 dark:divide-slate-800">
+<div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-xs text-slate-500">TSLA</div>
+<div>
+<p class="text-sm font-bold">Tesla, Inc.</p>
+<p class="text-xs text-slate-500">Automotive</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold">$163.57</p>
+<p class="text-xs font-bold text-rose-500">-2.14%</p>
+</div>
+</div>
+</div>
+<div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-xs text-slate-500">INTC</div>
+<div>
+<p class="text-sm font-bold">Intel Corp</p>
+<p class="text-xs text-slate-500">Semiconductors</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold">$44.02</p>
+<p class="text-xs font-bold text-rose-500">-1.82%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Market Most Active -->
+<div class="bg-primary/5 border border-primary/10 rounded-xl p-6 relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-icons text-primary text-lg">bolt</span>
+<h2 class="font-bold">Market Active</h2>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center bg-white/50 dark:bg-slate-800/50 p-3 rounded-lg">
+<span class="text-xs font-bold">AMD</span>
+<span class="text-xs text-slate-500">124.5M Vol</span>
+<span class="text-xs font-bold text-emerald-500">+3.1%</span>
+</div>
+<div class="flex justify-between items-center bg-white/50 dark:bg-slate-800/50 p-3 rounded-lg">
+<span class="text-xs font-bold">PLTR</span>
+<span class="text-xs text-slate-500">89.2M Vol</span>
+<span class="text-xs font-bold text-rose-500">-0.8%</span>
+</div>
+</div>
+</div>
+<div class="absolute -bottom-8 -right-8 opacity-10">
+<span class="material-icons text-[120px] text-primary rotate-12">trending_up</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

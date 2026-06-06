@@ -1,0 +1,25 @@
+# General
+.DS_Store
+.env
+.vscode/
+.idea/
+
+# Backend (Python)
+backend/__pycache__/
+backend/*.py[cod]
+backend/venv/
+backend/.venv/
+backend/.pytest_cache/
+backend/dist/
+backend/build/
+backend/*.spec
+backend/requirements.txt.lock
+
+# Frontend (Node)
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.generated/
+frontend/coverage/
+frontend/*.log
+frontend/.DS_Store
